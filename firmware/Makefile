@@ -152,6 +152,8 @@ C_INCLUDES += $(addprefix -I,$(wildcard Game/*))
 # compile gcc flags
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
 
+# C17 : GCC 15 et suivants passent en C23, où selection_joy() n'accepte plus d'argument
+CFLAGS += -std=gnu17
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
 
 ifeq ($(DEBUG), 1)
@@ -226,7 +228,17 @@ OPENOCD_BOARD ?= board/stm32f429disc1.cfg
 flash: $(BUILD_DIR)/$(TARGET).elf
 	openocd -f $(OPENOCD_BOARD) -c "program $< verify reset exit"
 
-.PHONY: all clean flash
+#######################################
+# flash (UART : adaptateur USB-série 3,3 V sur J4, console en mode « Mise à jour »)
+#######################################
+# -S limite l'effacement aux secteurs du programme : sans lui, stm32flash
+# efface toute la puce, scores et réglages compris (secteur 11)
+PORT ?= $(firstword $(wildcard /dev/cu.usbserial* /dev/cu.usbmodem* /dev/cu.wchusbserial* /dev/ttyUSB* /dev/ttyACM*))
+
+flash-uart: $(BUILD_DIR)/$(TARGET).bin
+	stm32flash -b 115200 -S 0x08000000:$$(wc -c < $< | tr -d ' ') -w $< -v -g 0x08000000 $(PORT)
+
+.PHONY: all clean flash flash-uart
 
 #######################################
 # dependencies

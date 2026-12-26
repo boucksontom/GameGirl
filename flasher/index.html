@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameGirl – mise à jour</title>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'auto'; } catch { document.documentElement.dataset.theme = 'auto'; }
+  </script>
+  <style>
+    :root { color-scheme: light; --bg: #fff; --fg: #1c1b22; --muted: #5c5a66; --border: #85828f; --accent: #8a2196; --on-accent: #fff; --error: #b3261e; }
+    [data-theme="dark"] { color-scheme: dark; --bg: #16151a; --fg: #f1eff5; --muted: #b0adba; --border: #7d7a88; --accent: #e08ae9; --on-accent: #1c1b22; --error: #ff9a90; }
+    @media (prefers-color-scheme: dark) {
+      [data-theme="auto"] { color-scheme: dark; --bg: #16151a; --fg: #f1eff5; --muted: #b0adba; --border: #7d7a88; --accent: #e08ae9; --on-accent: #1c1b22; --error: #ff9a90; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 36rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    label { display: block; margin: 1rem 0 .25rem; }
+    input, select, button { font: inherit; color: inherit; max-width: 100%; box-sizing: border-box; }
+    select, button { padding: .5rem 1rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); }
+    #start { margin-top: 1.25rem; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    button:disabled { opacity: .5; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    progress { width: 100%; accent-color: var(--accent); }
+    .muted { color: var(--muted); }
+    .error { color: var(--error); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mise à jour de la GameGirl</h1>
+    <ol>
+      <li>Allumer la console et rester dans le menu.</li>
+      <li>Brancher l'ordinateur au module USB (ESP32 ou adaptateur série 3,3 V sur J4).</li>
+      <li>Choisir le fichier <code>GameGirl.bin</code>, puis lancer la mise à jour.</li>
+    </ol>
+    <p class="muted">Les scores et les réglages sont conservés. Ne pas éteindre la console pendant l'envoi.</p>
+
+    <label for="file">Firmware (.bin)</label>
+    <input type="file" id="file" accept=".bin">
+    <div><button type="button" id="start" disabled>Mettre à jour</button></div>
+
+    <p id="status" role="status"></p>
+    <progress id="progress" max="1" value="0" aria-label="Avancement" hidden></progress>
+
+    <label for="theme">Thème</label>
+    <select id="theme">
+      <option value="auto">Auto</option>
+      <option value="light">Clair</option>
+      <option value="dark">Sombre</option>
+    </select>
+  </main>
+  <script src="bootloader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

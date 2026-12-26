@@ -63,7 +63,11 @@ void buzzer_init(void)
 
     /* Horloge des timers APB1 : PCLK1, doublée si le prédiviseur APB1 n'est pas 1 */
     uint32_t clk = HAL_RCC_GetPCLK1Freq();
+#ifdef STM32H743xx
+    if ((RCC->D2CFGR & RCC_D2CFGR_D2PPRE1) != RCC_APB1_DIV1)
+#else
     if ((RCC->CFGR & RCC_CFGR_PPRE1) != RCC_HCLK_DIV1)
+#endif
         clk *= 2;
 
     htim12.Instance               = TIM12;

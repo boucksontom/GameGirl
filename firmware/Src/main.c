@@ -31,6 +31,9 @@
 #include "game_exit.h"
 #include "easy.h"
 #include "power.h"
+#include "link.h"
+#include "remote.h"
+#include "update.h"
 
 /* USER CODE END Includes */
 
@@ -139,6 +142,8 @@ int main(void)
 
   /* USER CODE BEGIN 1 */
 
+  update_boot_check();   /* avant toute init : peut partir dans le bootloader */
+
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -181,6 +186,7 @@ int main(void)
   buzzer_init();      /* PB14 = TIM12_CH1 */
   game_exit_init();   /* START (PE4) : retour au menu depuis un jeu */
   easy_init();        /* mode facile, relu en flash */
+  link_init();        /* commandes de l'ESP32 (Wi-Fi, NFC) sur USART1 */
   buzzer_play(SND_BOOT);
 
   display_init();
@@ -219,6 +225,7 @@ int main(void)
     }
 
     menu_tick();   /* rafraîchit le pourcentage de batterie s'il a changé */
+    remote_poll(true);
 
     //printf("X = %u  %d  Y = %u  %d\r\n", value_x, selection.x, value_y, selection.y);
     HAL_Delay(100);

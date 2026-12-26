@@ -5,13 +5,13 @@
 #include <stdbool.h>
 
 /* Mesure de la batterie : PA1 (ADC1_IN1) lit VBAT_SENSE = VSW / 2 (pont R7/R8 de 100 kΩ).
- * Sur batterie, VSW ≈ VBAT. Sur USB, VSW ≈ VBUS - diode D1 ≈ 4,6-4,8 V, au-dessus de
+ * Sur batterie, VSW ≈ VBAT. Sur USB, VSW ≈ 4,6-4,8 V (v1) ou 4,4 V (v2), au-dessus de
  * la tension max d'une Li-ion : c'est comme ça qu'on détecte l'USB.
  * VDDA est recalculé à chaque mesure avec VREFINT, donc la mesure reste juste même si
  * le 3V3 n'est pas exactement à 3,3 V. */
 
 /* Au-dessus de ce seuil, on considère que la console est sur USB (en charge) */
-#define BATTERY_USB_MV 4350
+#define BATTERY_USB_MV 4270
 
 /* Tension filtrée sur VSW en mV ; à appeler régulièrement (moyenne glissante) */
 uint16_t battery_mv(void);

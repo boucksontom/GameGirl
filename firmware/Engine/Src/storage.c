@@ -3,7 +3,9 @@
 #include "storage.h"
 
 /* Secteur 11 : dernier secteur de la banque 1, présent sur le ZIT6 et le ZGT6 */
+#ifndef SECTOR_ADDR   /* le simulateur fournit sa propre flash (sim/) */
 #define SECTOR_ADDR   0x080E0000UL
+#endif
 #define SECTOR_SIZE   (128UL * 1024UL)
 #define SECTOR_NUM    FLASH_SECTOR_11
 

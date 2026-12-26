@@ -280,3 +280,9 @@ void start_game(void)
     easy_save();
     button_pressed = 0;   /* un appui fait pendant le jeu ne relance pas le jeu */
 }
+
+void menu_launch(game_id_t id)
+{
+    select_game(id);
+    start_game();
+}

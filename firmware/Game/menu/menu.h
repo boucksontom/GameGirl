@@ -18,4 +18,7 @@ void menu_tick(void);
 /* Lance le jeu de la tuile sélectionnée (bloquant jusqu'à la fin du jeu) */
 void start_game(void);
 
+/* Sélectionne puis lance un jeu, comme depuis sa tuile (carte NFC) */
+void menu_launch(game_id_t id);
+
 #endif /* __MENU_H */

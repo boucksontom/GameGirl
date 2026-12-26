@@ -2,7 +2,9 @@
 #include "battery.h"
 
 /* Valeur de VREFINT mesurée en usine avec VDDA = 3,3 V (datasheet STM32F429, tableau 74) */
+#ifndef VREFINT_CAL   /* le simulateur fournit la sienne (sim/) */
 #define VREFINT_CAL     (*(const uint16_t *)0x1FFF7A2AUL)
+#endif
 #define VREFINT_CAL_MV  3300
 
 #define NB_SAMPLES      32   /* lectures du buffer DMA moyennées par mesure */

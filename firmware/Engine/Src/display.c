@@ -5,7 +5,9 @@
 #include "game_exit.h"
 #include "power.h"
 
+#ifndef SDRAM_ADDR_1   /* le simulateur fournit sa propre mémoire (sim/) */
 #define SDRAM_ADDR_1 0xD0000000UL
+#endif
 #define SDRAM_ADDR_2 (SDRAM_ADDR_1 + LCD_W * LCD_H * 2)
 #define FB_PIXELS    (LCD_W * LCD_H)
 
